@@ -1,0 +1,140 @@
+# Pages CMS configuration: https://pagescms.org
+# Lets Cybil edit the website's text, services, reviews and job postings without touching code.
+# Every save is a commit to GitHub, and Netlify republishes the site automatically.
+
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Business details and settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: Business name, type: string, required: true }
+      - { name: shortName, label: Short name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: description, label: Description for Google (about 150 characters), type: text }
+      - { name: url, label: Website address, type: string, description: "For example https://www.cybilsangelshomecare.ca" }
+      - { name: phone, label: Phone number, type: string, required: true }
+      - { name: email, label: Main email, type: string, required: true }
+      - { name: careersEmail, label: Careers email, type: string }
+      - { name: showAddress, label: Show street address on the website, type: boolean }
+      - name: address
+        label: Office address
+        type: object
+        fields:
+          - { name: street, label: Street, type: string }
+          - { name: city, label: City, type: string }
+          - { name: province, label: Province, type: string }
+          - { name: postalCode, label: Postal code, type: string }
+      - { name: officeHours, label: Office hours, type: string }
+      - { name: careHours, label: Care hours, type: string }
+      - { name: responseTime, label: How fast you reply to families, type: string, description: "Shown as: We reply within ..." }
+      - { name: referralResponseTime, label: How fast you reply to referrals, type: string }
+      - { name: serviceAreas, label: Areas served, type: string, list: true }
+      - { name: founderName, label: Founder name, type: string }
+      - { name: founderTitle, label: Founder title, type: string }
+      - name: photos
+        label: Website photos
+        type: object
+        description: "Warm, smiling photos of seniors and caregivers. Landscape (wider than tall) unless noted."
+        fields:
+          - { name: homeHero, label: "Home page, top (portrait: taller than wide)", type: image }
+          - { name: homeWhy, label: "Home page, Why families choose us", type: image }
+          - { name: homeReferrals, label: "Home page, Refer a client card", type: image }
+          - { name: homeCareers, label: "Home page, Join our team card", type: image }
+          - { name: about, label: "About Us page, top", type: image }
+          - { name: aboutTeam, label: "About Us, Our caregivers", type: image }
+          - { name: services, label: "Services page, top", type: image }
+          - { name: whyChooseUs, label: "Why Choose Us page, top", type: image }
+          - { name: referrals, label: "Referrals page, top", type: image }
+          - { name: careers, label: "Careers page, top", type: image }
+          - { name: interview, label: "Book your interview page, top", type: image }
+          - { name: testimonials, label: "Testimonials page, top", type: image }
+          - { name: contact, label: "Contact page, top", type: image }
+      - { name: consultationBookingUrl, label: Consultation booking link (optional), type: string, description: "Calendly or Google Calendar booking page" }
+      - { name: interviewBookingUrl, label: PSW interview booking link (optional), type: string, description: "Calendly or Google Calendar booking page for job interviews" }
+      - { name: googleBusinessUrl, label: Google Business Profile link, type: string }
+      - { name: googleReviewUrl, label: Google review link, type: string }
+      - { name: facebookUrl, label: Facebook, type: string }
+      - { name: instagramUrl, label: Instagram, type: string }
+      - { name: linkedinUrl, label: LinkedIn, type: string }
+      - { name: draftMode, label: Draft mode (shows placeholder notes; turn off before launch), type: boolean }
+      - { name: creditName, label: Website credit name, type: string }
+      - { name: creditUrl, label: Website credit link, type: string }
+
+  - name: about
+    label: About Us page
+    type: file
+    path: src/_data/about.json
+    format: json
+    fields:
+      - { name: storyHeading, label: Page heading, type: string }
+      - { name: story, label: Our story, type: rich-text }
+      - { name: founderNote, label: Note about Cybil (shown only in draft mode), type: text }
+      - { name: mission, label: Mission statement, type: text }
+      - name: values
+        label: Values
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Value, type: string }
+          - { name: text, label: Description, type: text }
+
+  - name: services
+    label: Services
+    type: file
+    path: src/_data/services.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Service name, type: string, required: true }
+      - { name: slug, label: Link name (lowercase, dashes, no spaces), type: string, required: true }
+      - name: icon
+        label: Icon
+        type: select
+        options:
+          values: [hands, chat, heart, home, mind, meal, clock, car, moon, shield, users, clipboard, calendar, star, infinity, hospital, briefcase, sparkle]
+      - { name: summary, label: Short description, type: text }
+      - { name: includes, label: What's included, type: string, list: true }
+      - { name: goodFor, label: A good fit for, type: text }
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: src/_data/testimonials.json
+    format: json
+    list: true
+    fields:
+      - { name: quote, label: Review, type: text, required: true, description: "Only publish real reviews, with the person's written permission." }
+      - { name: name, label: Name (first name and last initial), type: string }
+      - { name: relation, label: Relationship and city, type: string, description: "For example: Daughter of a client, Kitchener" }
+      - { name: sample, label: This is a sample review (turn off for real reviews), type: boolean }
+
+  - name: jobs
+    label: Job postings
+    type: file
+    path: src/_data/jobs.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Job title, type: string, required: true }
+      - { name: open, label: Hiring now (turn off to hide), type: boolean, default: true }
+      - { name: type, label: Part-time or full-time, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: duties, label: What you will do, type: string, list: true }
+      - { name: requirements, label: What you need, type: string, list: true }
+
+  - name: faqs
+    label: Frequently asked questions
+    type: file
+    path: src/_data/faqs.json
+    format: json
+    list: true
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - { name: answer, label: Answer, type: text, required: true }

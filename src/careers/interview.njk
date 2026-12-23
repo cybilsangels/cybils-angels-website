@@ -1,0 +1,100 @@
+---
+layout: layouts/base.njk
+title: Book your PSW interview
+description: "Invited to interview with Cybil's Angels? Choose a time for your Personal Support Worker or caregiver interview, in person, by video or by phone."
+permalink: /careers/interview/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{% call pageHero("Careers", "Book your interview", "Thank you for your interest in joining Cybil's Angels. Choose a time that works for you, and we will confirm by email or text.", site.photos.interview, "A smiling caregiver in purple scrubs", "a friendly interview, or a PSW in scrubs smiling at the camera", "calendar") %}
+      {%- if site.interviewBookingUrl %}
+      <div class="btn-row">
+        <a class="btn btn--light" href="{{ site.interviewBookingUrl }}" rel="noopener">{{ icon("calendar", "icon icon--sm") }} Pick an interview time</a>
+      </div>
+      {%- endif %}
+{% endcall %}
+
+<section class="section" aria-labelledby="expect-title">
+  <div class="container split split--top">
+    <div>
+      <p class="eyebrow">What to expect</p>
+      <h2 id="expect-title">About 30 to 45 minutes, and a friendly conversation</h2>
+      <p class="lead">We will talk about your experience, how you handle real situations with clients, and the schedule you are looking for. There are no trick questions.</p>
+      <h3>Please have these ready</h3>
+      <ul class="check-list">
+        <li>Your PSW certificate or other training certificates</li>
+        <li>Your First Aid and CPR card</li>
+        <li>Government photo ID</li>
+        <li>Your vulnerable sector check, if you already have one</li>
+        <li>Names and contact details for two professional references</li>
+        <li>Your driver's licence, if you drive</li>
+      </ul>
+      {{ draft("Set the Interview booking link in site settings (for example, a free Calendly or Google Calendar appointment page) so candidates can pick a time themselves. Until then, the request form below emails Cybil the candidate's preferred times.") }}
+    </div>
+    <form class="form-card" name="psw-interview" method="POST" action="/thank-you/interview/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="interview-title">
+      <input type="hidden" name="form-name" value="psw-interview">
+      <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 id="interview-title" class="h-sm">Request an interview time</h2>
+      <p class="form-note">Give us up to three times that suit you. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+      <div class="form-grid mt-1">
+        <div class="field full">
+          <label for="int-name">Full name<span class="req" aria-hidden="true">*</span></label>
+          <input id="int-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="int-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <input id="int-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="int-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+          <input id="int-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field full">
+          <label for="int-position">Position<span class="req" aria-hidden="true">*</span></label>
+          <select id="int-position" name="position" required>
+            <option value="">Choose one</option>
+            {%- for job in jobs | openOnly %}
+            <option>{{ job.title }}</option>
+            {%- endfor %}
+            <option>Other or not sure</option>
+          </select>
+        </div>
+        <fieldset class="field full">
+          <legend>How would you like to meet?<span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="interview-format" value="In person" required><span>In person</span></label>
+            <label class="choice"><input type="radio" name="interview-format" value="Video call"><span>Video call</span></label>
+            <label class="choice"><input type="radio" name="interview-format" value="Phone call"><span>Phone call</span></label>
+          </div>
+        </fieldset>
+        {%- for n in [1, 2, 3] %}
+        <fieldset class="field full">
+          <legend>Choice {{ n }}{% if n == 1 %}<span class="req" aria-hidden="true">*</span>{% else %} <span class="hint">Optional</span>{% endif %}</legend>
+          <div class="slot">
+            <div>
+              <label class="visually-hidden" for="int-date-{{ n }}">Choice {{ n }} date</label>
+              <input id="int-date-{{ n }}" name="choice-{{ n }}-date" type="date" data-future{% if n == 1 %} required{% endif %}>
+            </div>
+            <div>
+              <label class="visually-hidden" for="int-time-{{ n }}">Choice {{ n }} time of day</label>
+              <select id="int-time-{{ n }}" name="choice-{{ n }}-time"{% if n == 1 %} required{% endif %}>
+                <option value="">Time of day</option>
+                <option>Morning (9 a.m. to noon)</option>
+                <option>Afternoon (noon to 4 p.m.)</option>
+                <option>Early evening (4 p.m. to 7 p.m.)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        {%- endfor %}
+        <div class="field full">
+          <label for="int-notes">Anything we should know?</label>
+          <textarea id="int-notes" name="notes" placeholder="For example, accessibility needs or times you are not available"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--block" type="submit">Request my interview</button>
+        <p class="form-note">Haven't applied yet? <a href="/careers/#apply">Apply first</a>, then book your interview.</p>
+      </div>
+    </form>
+  </div>
+</section>

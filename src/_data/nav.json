@@ -1,0 +1,9 @@
+[
+  { "label": "About Us", "url": "/about/" },
+  { "label": "Services", "url": "/services/" },
+  { "label": "Why Choose Us", "url": "/why-choose-us/" },
+  { "label": "Referrals", "url": "/referrals/" },
+  { "label": "Careers", "url": "/careers/" },
+  { "label": "Testimonials", "url": "/testimonials/" },
+  { "label": "Contact", "url": "/contact/" }
+]

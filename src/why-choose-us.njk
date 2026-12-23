@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+title: Why choose us
+description: "Why families in Kitchener, Waterloo and Cambridge choose Cybil's Angels for home care: consistent caregivers, careful screening, personal care plans and clear communication."
+permalink: /why-choose-us/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{{ pageHero("Why choose us", "The care you would give, when you can't be there", "There are many home care companies in Waterloo Region and Guelph. Here is what families tell us makes Cybil's Angels different.", site.photos.whyChooseUs, "A smiling caregiver in purple scrubs with her arm around a smiling senior woman", "a smiling caregiver in scrubs with a senior couple at home", "users") }}
+
+<section class="section" aria-labelledby="reasons-title">
+  <div class="container">
+    <h2 id="reasons-title" class="visually-hidden">Reasons to choose Cybil's Angels</h2>
+    <div class="grid grid--3">
+      <div class="card">
+        <span class="card__icon">{{ icon("users") }}</span>
+        <h3>Familiar faces, not strangers</h3>
+        <p class="muted">We aim to give each client a small, consistent team. Your loved one does not have to explain their routines to someone new every week.</p>
+      </div>
+      <div class="card">
+        <span class="card__icon">{{ icon("shield") }}</span>
+        <h3>Carefully screened caregivers</h3>
+        <p class="muted">Every caregiver is interviewed, has their training and references checked, and needs a clear vulnerable sector check.</p>
+      </div>
+      <div class="card">
+        <span class="card__icon">{{ icon("clipboard") }}</span>
+        <h3>A care plan written with you</h3>
+        <p class="muted">We put your loved one's needs, routines and wishes in writing, and review the plan whenever things change.</p>
+      </div>
+      <div class="card">
+        <span class="card__icon">{{ icon("heart") }}</span>
+        <h3>Respect for culture and faith</h3>
+        <p class="muted">We honour each client's language, food, faith and traditions, and match caregivers to their needs and preferences whenever possible.</p>
+      </div>
+      <div class="card">
+        <span class="card__icon">{{ icon("chat") }}</span>
+        <h3>You are always in the loop</h3>
+        <p class="muted">You know who is coming and when. Caregivers share notes after visits, and you can always reach our office.</p>
+      </div>
+      <div class="card">
+        <span class="card__icon">{{ icon("clock") }}</span>
+        <h3>Flexible when life changes</h3>
+        <p class="muted">Short visits or long ones, days, nights, weekends and holidays. We adjust the schedule as needs change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" aria-labelledby="expect-title">
+  <div class="container split split--top">
+    <div>
+      <p class="eyebrow">What to expect</p>
+      <h2 id="expect-title">From your first call to the first visit</h2>
+      <p class="lead">We keep things simple and clear, so you can focus on your family.</p>
+      <a class="btn btn--primary" href="/contact/#book">Start with a free consultation</a>
+    </div>
+    <ol class="steps">
+      <li><h3>We call you back</h3><p>Within {{ site.responseTime }} of your call or online request.</p></li>
+      <li><h3>Free consultation</h3><p>At home, by video or by phone, we learn about your loved one and answer your questions.</p></li>
+      <li><h3>Your care plan and quote</h3><p>A written care plan, a schedule and a personalized quote, with a written service agreement and no long-term commitment.</p></li>
+      <li><h3>Meet your caregiver</h3><p>We introduce your caregiver and make sure it is a good fit.</p></li>
+      <li><h3>Regular check-ins</h3><p>We follow up after the first visits and review the plan as needs change.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Questions families often ask</h2>
+    </div>
+    <div class="faq">
+      {%- for f in faqs %}
+      <details>
+        <summary>{{ f.question }}</summary>
+        <div><p>{{ f.answer }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

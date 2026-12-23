@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Testimonials
+description: "Read what clients and families say about home care from Cybil's Angels in Kitchener, Waterloo and Cambridge."
+permalink: /testimonials/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{{ pageHero("Testimonials", "Kind words from the families we serve", "We are grateful to every client and family who trusts us with their care, and to those who take the time to share their experience.", site.photos.testimonials, "A smiling caregiver helping a senior man walk with his walker", "a happy senior with their adult daughter or son", "star") }}
+
+<section class="section" aria-labelledby="reviews-title">
+  <div class="container">
+    <h2 id="reviews-title" class="visually-hidden">Reviews</h2>
+    {{ draft("These are sample reviews. Replace them with real reviews, shared with written permission, before launch. Never publish made-up reviews.") }}
+    {%- if not testimonials.length %}
+    <div class="card card--tint center">
+      <span class="card__icon">{{ icon("star") }}</span>
+      <h3>Reviews from our families are coming soon</h3>
+      <p class="muted">We are a growing business, and we're proud of every family we care for. Check back soon, or call us to talk to Cybil directly.</p>
+    </div>
+    {%- endif %}
+    <div class="grid grid--3">
+      {%- for t in testimonials %}
+      <figure class="quote-card">
+        {%- if t.sample and site.draftMode %}<span class="tag-sample">Sample</span>{% endif %}
+        <div class="stars" aria-hidden="true">{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}</div>
+        <blockquote><p>{{ t.quote }}</p></blockquote>
+        <figcaption>{{ t.name }}<span>{{ t.relation }}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" aria-labelledby="share-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Share your experience</p>
+      <h2 id="share-title">Has Cybil's Angels cared for your family?</h2>
+      <p class="lead">Your review helps other families find the care they need. It only takes a minute.</p>
+    </div>
+    <div class="btn-row">
+      {%- if site.googleReviewUrl %}
+      <a class="btn btn--primary" href="{{ site.googleReviewUrl }}" rel="noopener">{{ icon("star", "icon icon--sm") }} Leave a Google review</a>
+      {%- endif %}
+      <a class="btn btn--secondary" href="mailto:{{ site.email }}?subject=My%20experience%20with%20Cybil%27s%20Angels">{{ icon("mail", "icon icon--sm") }} Email us your feedback</a>
+    </div>
+  </div>
+</section>

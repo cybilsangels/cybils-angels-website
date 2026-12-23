@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+title: Referral sheet for health care professionals
+description: "A one-page summary of Cybil's Angels home care services for discharge planners, care coordinators and physicians."
+permalink: /referrals/referral-sheet/
+hideCta: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--tint">
+  <div class="container">
+    <p class="no-print center"><button class="btn btn--primary" type="button" data-print>{{ icon("print", "icon icon--sm") }} Print or save as PDF</button></p>
+    <article class="sheet mt-1">
+      <header class="sheet__head">
+        <div>
+          <p class="eyebrow">Referral information</p>
+          <h1>Cybil's Angels Home Care Services</h1>
+        </div>
+        {% include "partials/logo-mark.njk" %}
+      </header>
+      <p class="lead">Non-medical home care for seniors, people living with autism or developmental disabilities, and adults who need extra support, in {{ site.serviceAreas | join(", ") }} and surrounding communities.</p>
+      <div class="sheet__cols">
+        <div>
+          <h2>Services</h2>
+          <ul class="check-list">
+            {%- for s in services %}
+            <li>{{ s.title }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div>
+          <h2>How to refer</h2>
+          <ul class="check-list">
+            <li><strong>Online:</strong> {{ site.url | replace("https://", "") }}/referrals</li>
+            <li><strong>Phone:</strong> {{ site.phone }}</li>
+            <li><strong>Email:</strong> {{ site.email }}</li>
+          </ul>
+          <p>We respond within {{ site.referralResponseTime }} and contact the client or family to book a free consultation.</p>
+          <h2>Our caregivers</h2>
+          <p>Personal Support Workers and caregivers who are interviewed, reference-checked, qualification-verified and vulnerable-sector screened. Insured through OPSWA Private Practice membership. We provide non-medical care and work alongside the client's health care team. Free consultation; visits from two hours; care available 24/7.</p>
+        </div>
+      </div>
+      <p class="small muted mt-1">Please obtain the client's agreement before referring. Do not send health card numbers or detailed medical records by email.</p>
+    </article>
+  </div>
+</section>

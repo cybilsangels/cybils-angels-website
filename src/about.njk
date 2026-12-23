@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+title: About us
+description: "Meet Cybil's Angels, a home care company in Kitchener-Waterloo founded by Cybil Umoh to help seniors and adults live safely and with dignity at home."
+permalink: /about/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{{ pageHero("About us", about.storyHeading, "A home care company built on patience, warmth and respect, serving families across Waterloo Region, Guelph and surrounding communities.", site.photos.about, "A caregiver holding hands with a smiling senior woman", "a caregiver holding hands with a smiling senior", "heart") }}
+
+<section class="section" aria-labelledby="story-title">
+  <div class="container split split--top">
+    <div>
+      <p class="eyebrow">Our story</p>
+      <h2 id="story-title">Why Cybil's Angels exists</h2>
+      {{ about.story | safe }}
+      <p class="signature">{{ about.storySignature }}</p>
+    </div>
+    <aside class="founder" aria-labelledby="founder-title">
+      <div class="card card--tint founder__card">
+      <span class="card__icon">{{ icon("heart") }}</span>
+      <h3 id="founder-title">{{ site.founderName }}</h3>
+      <p class="muted mb-0">{{ site.founderTitle }}</p>
+      {%- if about.credentials.length %}
+      <h4 class="mt-1">Qualifications</h4>
+      <ul class="check-list small">
+        {%- for c in about.credentials %}
+        <li>{{ c }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if about.founderNote %}{{ draft(about.founderNote) }}{% endif %}
+      <p class="mt-1"><a class="text-link" href="/contact/">Talk to Cybil {{ icon("arrow") }}</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--plum" aria-labelledby="mission-title">
+  <div class="container container--narrow center">
+    <p class="eyebrow">Our mission</p>
+    <h2 id="mission-title" class="mission">{{ about.mission }}</h2>
+    {%- if about.vision %}
+    <p class="eyebrow mt-2">Our vision</p>
+    <p class="lead">{{ about.vision }}</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="values-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Our values</p>
+      <h2 id="values-title">What guides every visit</h2>
+    </div>
+    <div class="grid grid--4">
+      {%- for v in about.values %}
+      <div class="card value">
+        <h3>{{ icon("sparkle") }} {{ v.title }}</h3>
+        <p class="muted">{{ v.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" aria-labelledby="team-title">
+  <div class="container split split--top">
+    <div>
+      <p class="eyebrow">Our caregivers</p>
+      <h2 id="team-title">How we choose and support our team</h2>
+      <p class="lead">The people who come into your home matter most. That is why we are careful about who joins our team, and why we keep supporting them after they do.</p>
+      {{ photo(site.photos.aboutTeam, "A team of smiling caregivers in purple scrubs", "a group of smiling caregivers in scrubs", "photo--lav mt-2", "users") }}
+    </div>
+    <ol class="steps">
+      <li><h3>Interview</h3><p>A detailed interview about experience, values and real care situations.</p></li>
+      <li><h3>Checks</h3><p>Qualifications verified, references checked and vulnerable sector screening completed before anyone is assigned to a client.</p></li>
+      <li><h3>Orientation</h3><p>Orientation and guidance based on each client's care needs, plus our policies on privacy and safety.</p></li>
+      <li><h3>Ongoing support</h3><p>Ongoing professional development is encouraged, with management support during set contact hours and clear emergency procedures.</p></li>
+    </ol>
+  </div>
+</section>

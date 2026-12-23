@@ -1,0 +1,97 @@
+{#- Simple line icons. Usage: {% from "partials/icons.njk" import icon %} {{ icon("heart") }} -#}
+{% macro icon(name, cls="icon") -%}
+<svg class="{{ cls }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == "hands" -%}
+<path d="M12 10.2c-1-1.4-3.6-1.2-3.6.8 0 1.5 1.8 2.7 3.6 4.1 1.8-1.4 3.6-2.6 3.6-4.1 0-2-2.6-2.2-3.6-.8z"/><path d="M2.5 15.5H5l3.2 2.2h3.6a1.4 1.4 0 0 1 0 2.8H8.5"/><path d="M5 21H2.5"/><path d="M11.8 20.5h3.4l5-3.4a1.4 1.4 0 0 0-1.6-2.3l-3.4 2.2"/><path d="M12 3v2.5M7.5 4.5l1.2 1.8M16.5 4.5l-1.2 1.8"/>
+{%- elif name == "chat" -%}
+<path d="M4 5.5h16v10H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>
+{%- elif name == "heart" -%}
+<path d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>
+{%- elif name == "home" -%}
+<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 16.8s-3-1.8-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.2-3 4-3 4z"/>
+{%- elif name == "mind" -%}
+<path d="M9.5 21v-3.2A7.2 7.2 0 1 1 19.2 11l1.6 3.3h-1.9v2.9a1.8 1.8 0 0 1-1.8 1.8h-2v2"/><path d="M11 8.5a2 2 0 0 1 3.5 1.3c0 1.4-1.5 1.7-1.5 3"/><path d="M13 15.5h.01"/>
+{%- elif name == "meal" -%}
+<path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-1.2 1.2-1.6 1.2-2.8M12 9c0-1.2 1.2-1.6 1.2-2.8M16 9c0-1.2 1.2-1.6 1.2-2.8"/>
+{%- elif name == "clock" -%}
+<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+{%- elif name == "car" -%}
+<path d="M4 16.5V12l2.2-5h11.6L20 12v4.5z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>
+{%- elif name == "moon" -%}
+<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/><path d="M16 3.5v3M14.5 5h3"/>
+{%- elif name == "shield" -%}
+<path d="M12 3 19.5 6v5.8c0 4.8-3.3 7.9-7.5 9.2-4.2-1.3-7.5-4.4-7.5-9.2V6z"/><path d="m8.7 12.2 2.3 2.3 4.3-4.6"/>
+{%- elif name == "users" -%}
+<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.5c2.6.2 4.5 2.2 4.5 4.8"/>
+{%- elif name == "clipboard" -%}
+<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/>
+{%- elif name == "phone" -%}
+<path d="M5.2 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.2 6.2l1.5-2.3 4.6 1.8v3.5a1.9 1.9 0 0 1-2 1.9A16.3 16.3 0 0 1 3.3 5.5a1.9 1.9 0 0 1 1.9-2z"/>
+{%- elif name == "mail" -%}
+<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+{%- elif name == "pin" -%}
+<path d="M12 21s-6.8-6-6.8-11a6.8 6.8 0 0 1 13.6 0c0 5-6.8 11-6.8 11z"/><circle cx="12" cy="10" r="2.4"/>
+{%- elif name == "calendar" -%}
+<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/>
+{%- elif name == "check" -%}
+<path d="m5 12.5 4.5 4.5L19 7.5"/>
+{%- elif name == "star" -%}
+<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>
+{%- elif name == "arrow" -%}
+<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == "hospital" -%}
+<path d="M4 21V8.5L12 4l8 4.5V21"/><path d="M2.5 21h19"/><path d="M10 21v-4h4v4"/><path d="M12 8.5v4.5M9.8 10.8h4.4"/>
+{%- elif name == "document" -%}
+<path d="M6.5 3h7.5l4 4v14H6.5z"/><path d="M14 3v4h4"/><path d="M9.5 12h5.5M9.5 15.5h5.5"/>
+{%- elif name == "print" -%}
+<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/>
+{%- elif name == "briefcase" -%}
+<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18"/>
+{%- elif name == "menu" -%}
+<path d="M4 7h16M4 12h16M4 17h16"/>
+{%- elif name == "close" -%}
+<path d="M6 6l12 12M18 6 6 18"/>
+{%- elif name == "infinity" -%}
+<path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/>
+{%- elif name == "sparkle" -%}
+<path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{#- Visible only while site.draftMode is true. Use for placeholders that must be confirmed. -#}
+{% macro draft(text) -%}
+{%- if site.draftMode %}<p class="draft-note"><strong>Draft:</strong> {{ text }}</p>{% endif -%}
+{%- endmacro %}
+
+{#- A framed photo. With no photo set, draft mode shows a colourful placeholder naming the photo to add; live mode shows nothing. -#}
+{% macro photo(src, alt, hint, cls="", ph="heart") -%}
+{%- if src %}
+<figure class="photo {{ cls }}"><img src="{{ src }}" alt="{{ alt }}" loading="lazy" decoding="async"></figure>
+{%- elif site.draftMode %}
+<figure class="photo photo--placeholder {{ cls }}">
+  <div class="photo__ph">
+    {{ icon(ph) }}
+    <figcaption><strong>Photo to add:</strong> {{ hint }}</figcaption>
+  </div>
+</figure>
+{%- endif %}
+{%- endmacro %}
+
+{#- Inner-page hero with an optional photo. Use with {% call pageHero(...) %}buttons{% endcall %} or {{ pageHero(...) }}. -#}
+{% macro pageHero(eyebrow, heading, lead, img, alt, hint, ph="heart") -%}
+{%- set showPhoto = img or site.draftMode %}
+<section class="page-hero{% if showPhoto %} page-hero--photo{% endif %}">
+  <span class="page-hero__blob page-hero__blob--rose" aria-hidden="true"></span>
+  <span class="page-hero__blob page-hero__blob--gold" aria-hidden="true"></span>
+  <div class="container page-hero__grid">
+    <div class="page-hero__inner">
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <h1>{{ heading }}</h1>
+      <p class="lead">{{ lead }}</p>
+      {%- if caller %}{{ caller() }}{% endif %}
+    </div>
+    {%- if showPhoto %}{{ photo(img, alt, hint, "photo--hero", ph) }}{% endif %}
+  </div>
+</section>
+{%- endmacro %}

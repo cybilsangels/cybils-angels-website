@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: Page not found
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--tint">
+  <div class="container thanks">
+    <div class="thanks__icon">{{ icon("home") }}</div>
+    <h1 class="h-sm">Sorry, we can't find that page</h1>
+    <p class="lead">The page may have moved. Try one of these instead, or call us at <a href="{{ site.phone | telHref }}">{{ site.phone }}</a>.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--secondary" href="/contact/">Contact us</a>
+    </div>
+  </div>
+</section>

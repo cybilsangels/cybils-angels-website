@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Accessibility
+description: "Cybil's Angels is committed to a website that everyone can use, including people with disabilities."
+permalink: /accessibility/
+updated: "2026-12-20"
+---
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Accessibility</p>
+    <h1>Accessibility statement</h1>
+    <p class="lead">Many of the people we serve are seniors or live with a disability. We want everyone to be able to use this website easily.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <h2>Our commitment</h2>
+    <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.0 Level AA, the standard referenced by Ontario's Accessibility for Ontarians with Disabilities Act (AODA).</p>
+
+    <h2>What we have done</h2>
+    <ul>
+      <li>Large, readable text and strong colour contrast</li>
+      <li>Pages that work with a keyboard, screen readers and voice control</li>
+      <li>A "skip to main content" link on every page</li>
+      <li>Clearly labelled form fields with plain-language instructions</li>
+      <li>Pages that resize for phones and tablets, and that you can zoom up to 200%</li>
+      <li>Reduced motion for people who turn off animations on their device</li>
+    </ul>
+
+    <h2>Need help or another format?</h2>
+    <p>If you have trouble using any part of this website, or need information in another format, please call us at <a href="{{ site.phone | telHref }}">{{ site.phone }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We will be happy to help, and we welcome your feedback.</p>
+
+    <p class="muted">This statement was last reviewed on {{ updated }}.</p>
+  </div>
+</section>

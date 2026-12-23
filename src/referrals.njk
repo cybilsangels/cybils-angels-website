@@ -1,0 +1,138 @@
+---
+layout: layouts/base.njk
+title: Refer a client
+description: "Discharge planners, care coordinators, physicians and social workers: refer a client to Cybil's Angels for home care in Kitchener, Waterloo and Cambridge. Fast response."
+permalink: /referrals/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{% call pageHero("For health care professionals", "Refer a client for home care", "We work alongside hospital discharge teams, Ontario Health atHome care coordinators, family physicians, social workers and retirement communities to help clients get home and stay home safely.", site.photos.referrals, "A caregiver in purple scrubs supporting a senior man as he walks with a walker", "a PSW in scrubs helping a senior walk safely, or with a walker", "hospital") %}
+      <div class="btn-row">
+        <a class="btn btn--light" href="#refer">Make a referral</a>
+        <a class="btn btn--outline-light" href="/referrals/referral-sheet/">{{ icon("document", "icon icon--sm") }} Referral sheet</a>
+      </div>
+{% endcall %}
+
+<section class="section" aria-labelledby="partner-title">
+  <div class="container split split--top">
+    <div>
+      <p class="eyebrow">Why refer to us</p>
+      <h2 id="partner-title">A dependable partner for your clients</h2>
+      <ul class="check-list">
+        <li><strong>Fast response.</strong> We call you back within {{ site.referralResponseTime }}.</li>
+        <li><strong>Flexible start.</strong> We work to match a caregiver quickly, including for hospital discharges.</li>
+        <li><strong>Private-pay services</strong> that can add to publicly funded home care hours.</li>
+        <li><strong>Screened PSWs and caregivers,</strong> insured through OPSWA Private Practice membership.</li>
+        <li><strong>Seniors, autism and developmental disability support,</strong> post-hospital and post-operative care, palliative comfort and 24-hour care.</li>
+        <li><strong>Clear communication</strong> with you, the client and their family.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h-sm">What happens after you refer</h2>
+      <ol class="steps">
+        <li><h3>We confirm we received it</h3><p>You get an email confirmation right away, and a call within {{ site.referralResponseTime }}.</p></li>
+        <li><h3>We contact the client or family</h3><p>We explain our services and costs and book a free consultation.</p></li>
+        <li><h3>We start care</h3><p>We build a care plan, match a caregiver and keep you updated, with the client's permission.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" id="refer" aria-labelledby="refer-title">
+  <div class="container container--narrow">
+    <form class="form-card" name="referral" method="POST" action="/thank-you/referral/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="refer-title">
+      <input type="hidden" name="form-name" value="referral">
+      <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 id="refer-title">Referral form</h2>
+      <p class="form-note">Fields marked <span class="req" aria-hidden="true">*</span> are required. Please share only what we need to make first contact. Do not include health card numbers or detailed medical history; we will collect what we need directly from the client.</p>
+
+      <fieldset class="mt-1">
+        <legend><h3>About you</h3></legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ref-name">Your name<span class="req" aria-hidden="true">*</span></label>
+            <input id="ref-name" name="referrer-name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="ref-org">Organization<span class="req" aria-hidden="true">*</span></label>
+            <input id="ref-org" name="referrer-organization" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="ref-role">Your role<span class="req" aria-hidden="true">*</span></label>
+            <input id="ref-role" name="referrer-role" type="text" autocomplete="organization-title" placeholder="For example, discharge planner" required>
+          </div>
+          <div class="field">
+            <label for="ref-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+            <input id="ref-phone" name="referrer-phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field full">
+            <label for="ref-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <input id="ref-email" name="referrer-email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-2">
+        <legend><h3>About the client</h3></legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="client-first">Client's first name<span class="req" aria-hidden="true">*</span></label>
+            <input id="client-first" name="client-first-name" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="client-city">City or town<span class="req" aria-hidden="true">*</span></label>
+            <select id="client-city" name="client-city" required>
+              <option value="">Choose one</option>
+              {%- for area in site.serviceAreas %}
+              <option>{{ area }}</option>
+              {%- endfor %}
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="client-contact">Main contact (client or family member)</label>
+            <input id="client-contact" name="client-main-contact" type="text" autocomplete="off" placeholder="Name and relationship">
+          </div>
+          <div class="field">
+            <label for="client-contact-phone">Main contact's phone</label>
+            <input id="client-contact-phone" name="client-main-contact-phone" type="tel" autocomplete="off">
+          </div>
+          <fieldset class="field full">
+            <legend>Support needed <span class="hint">Choose all that apply.</span></legend>
+            <div class="choice-group">
+              {%- for s in services %}
+              <label class="choice"><input type="checkbox" name="support-needed" value="{{ s.title }}"><span>{{ s.title }}</span></label>
+              {%- endfor %}
+              <label class="choice"><input type="checkbox" name="support-needed" value="Not sure"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="urgency">How soon is care needed?<span class="req" aria-hidden="true">*</span></label>
+            <select id="urgency" name="urgency" required>
+              <option value="">Choose one</option>
+              <option>As soon as possible</option>
+              <option>Within the next week</option>
+              <option>Within the next month</option>
+              <option>Planning ahead</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="discharge">Expected discharge date, if any</label>
+            <input id="discharge" name="expected-discharge-date" type="date" data-future>
+          </div>
+          <div class="field full">
+            <label for="ref-notes">Anything else we should know?</label>
+            <span class="hint" id="ref-notes-hint">For example, best time to call, language spoken, or mobility needs. Please keep health details brief.</span>
+            <textarea id="ref-notes" name="notes" aria-describedby="ref-notes-hint"></textarea>
+          </div>
+          <div class="field full">
+            <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>The client, or their substitute decision-maker, has agreed to be referred to Cybil's Angels and to be contacted by us.<span class="req" aria-hidden="true">*</span></span></label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--block" type="submit">Send referral</button>
+        <p class="form-note">Prefer to call? Reach us at <a href="{{ site.phone | telHref }}">{{ site.phone }}</a>. See our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>

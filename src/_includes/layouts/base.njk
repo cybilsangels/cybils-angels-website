@@ -1,0 +1,71 @@
+{%- from "partials/icons.njk" import icon, draft with context -%}
+{%- set pageTitle = (title + " | " + site.shortName) if title else (site.name + " | " + site.tagline) -%}
+{%- set pageDescription = description or site.description -%}
+{%- set canonical = page.url | absoluteUrl(site.url) -%}
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- else %}
+  <link rel="canonical" href="{{ canonical }}">
+  {%- endif %}
+  <meta name="theme-color" content="#4B2A7B">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ '/assets/img/social-card.png' | absoluteUrl(site.url) }}">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+  {%- if not noindex %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "{{ site.url }}/#business",
+    "name": {{ site.name | json | safe }},
+    "description": {{ site.description | json | safe }},
+    "url": "{{ site.url }}/",
+    "telephone": {{ site.phone | json | safe }},
+    "email": {{ site.email | json | safe }},
+    "image": "{{ '/assets/img/social-card.png' | absoluteUrl(site.url) }}",
+    "logo": "{{ '/favicon.svg' | absoluteUrl(site.url) }}",
+    {%- if site.showAddress and site.address.street %}
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ site.address.street | json | safe }},
+      "addressLocality": {{ site.address.city | json | safe }},
+      "addressRegion": {{ site.address.province | json | safe }},
+      "postalCode": {{ site.address.postalCode | json | safe }},
+      "addressCountry": "CA"
+    },
+    {%- endif %}
+    "areaServed": [{% for area in site.serviceAreas %}{"@type": "Place", "name": {{ (area + ", Ontario") | json | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}],
+    "knowsAbout": [{% for s in services %}{{ s.title | json | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]
+  }
+  </script>
+  {%- endif %}
+</head>
+<body class="{{ bodyClass or '' }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {%- if site.draftMode %}
+  <section class="draft-banner" aria-label="Draft notice"><p>Draft preview. Some details on this site are placeholders and must be confirmed before launch.</p></section>
+  {%- endif %}
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>

@@ -1,0 +1,140 @@
+---
+layout: layouts/base.njk
+title: PSW interview guide (internal)
+description: "Internal interview guide and scorecard for hiring Personal Support Workers."
+permalink: /team/psw-interview-guide/
+noindex: true
+hideCta: true
+eleventyExcludeFromCollections: true
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set sections = [
+  {
+    "title": "1. Experience and motivation",
+    "rows": [
+      ["Tell me about your caregiving experience. What kinds of clients have you supported?", "Specific settings and client types (seniors, dementia, palliative, post-surgery). Clear about what they did day to day."],
+      ["Why do you want to work in home care, and why with Cybil's Angels?", "Genuine motivation to help people at home. Knows something about us. Values one-to-one care."],
+      ["What do you enjoy most about this work, and what do you find hardest?", "Honest and self-aware. Has healthy ways to cope with stress and grief."]
+    ]
+  },
+  {
+    "title": "2. Real care situations",
+    "rows": [
+      ["A client refuses their bath. What do you do?", "Respects the choice. Asks why, offers another time or a sponge bath, stays calm. Records it and tells the office if it continues."],
+      ["A client living with dementia becomes upset and says they want to go home, though they are home. How do you respond?", "Stays calm, does not argue or correct harshly. Reassures, validates feelings, redirects to a familiar activity. Keeps the client safe."],
+      ["You arrive and find your client on the floor. Walk me through what you do.", "Checks for danger and injury, does not lift if hurt, calls 911 if needed, keeps client warm and calm, calls the office and family, documents."],
+      ["You notice bruises, weight loss or a sudden change in mood. What do you do?", "Reports to the supervisor the same day, documents facts only. Understands the duty to report suspected abuse or neglect."],
+      ["The family asks you to give medicine from a bottle, or to do something not in the care plan. What do you do?", "Stays within PSW scope and the care plan. Politely explains, then calls the office. Does not take risks to please the family."]
+    ]
+  },
+  {
+    "title": "3. Professionalism and safety",
+    "rows": [
+      ["How do you protect a client's privacy and dignity during personal care?", "Knocks, explains each step, covers the client, lets them do what they can, keeps information confidential."],
+      ["A client offers you a gift or money. What do you do?", "Politely declines and tells the office. Understands professional boundaries."],
+      ["Tell me about a mistake you made at work and how you handled it.", "Takes responsibility, reported it, learned from it. No blaming others."],
+      ["How do you prevent the spread of infection between clients?", "Hand hygiene, gloves and PPE when needed, cleaning, staying home when sick."],
+      ["You are going to be late for a visit. What do you do?", "Calls the office right away, not just the client. Understands clients may be waiting for help."]
+    ]
+  },
+  {
+    "title": "4. Availability and logistics",
+    "rows": [
+      ["Which days, times and areas can you work? How many hours a week would you like?", "Availability matches our needs. Realistic about travel."],
+      ["How will you get to clients' homes?", "Reliable transportation. Valid licence and insurance if driving."],
+      ["When could you start? Do you have any planned time off?", "Clear start date."]
+    ]
+  }
+] -%}
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Internal: for Cybil's Angels staff only</p>
+    <h1>PSW interview guide and scorecard</h1>
+    <p class="lead">Use this guide so every candidate gets the same fair interview. Print it, or save it as a PDF and fill it in on your tablet.</p>
+    <div class="btn-row no-print">
+      <button class="btn btn--light" type="button" data-print>{{ icon("print", "icon icon--sm") }} Print this guide</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2">
+      <div class="card">
+        <h2 class="h-sm">Candidate</h2>
+        <p>Name: <span class="write-line"></span></p>
+        <p>Position: <span class="write-line"></span></p>
+        <p>Date and format (in person, video, phone): <span class="write-line"></span></p>
+        <p class="mb-0">Interviewer: <span class="write-line"></span></p>
+      </div>
+      <div class="card">
+        <h2 class="h-sm">How to score</h2>
+        <ul class="check-list">
+          <li><strong>5:</strong> Excellent. Clear, safe, caring answer with a real example.</li>
+          <li><strong>4:</strong> Good. Safe and caring, a few details missing.</li>
+          <li><strong>3:</strong> Acceptable. Would need coaching.</li>
+          <li><strong>2:</strong> Weak. Unclear or missing key safety steps.</li>
+          <li><strong>1:</strong> Unsafe or unprofessional answer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <h2 class="h-sm">Before the interview</h2>
+      <ul class="check-list mb-0">
+        <li>Read the candidate's application and resume</li>
+        <li>Ask them to bring their PSW certificate, First Aid and CPR card, photo ID and two references</li>
+        <li>Open with a short welcome: who we are, the role, and how long the interview will take (about 30 to 45 minutes)</li>
+      </ul>
+    </div>
+
+    {%- for sec in sections %}
+    <h2 class="h-sm mt-2">{{ sec.title }}</h2>
+    <div class="table-wrap" role="region" aria-label="{{ sec.title }} questions" tabindex="0">
+    <table class="guide-table">
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">A strong answer includes</th><th scope="col">Score (1 to 5)</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody>
+        {%- for row in sec.rows %}
+        <tr><td><strong>{{ row[0] }}</strong></td><td>{{ row[1] }}</td><td class="score">1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5</td><td class="notes"></td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    </div>
+    {%- endfor %}
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h2 class="h-sm">Red flags</h2>
+        <ul class="check-list mb-0">
+          <li>Talks about clients in a disrespectful or careless way</li>
+          <li>Shares other clients' private information</li>
+          <li>Would lift a fallen client who may be hurt, or skip calling for help</li>
+          <li>Would act outside the care plan or PSW scope to please a family</li>
+          <li>Vague or inconsistent work history, or no references</li>
+          <li>Not willing to get a vulnerable sector check</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="h-sm">Documents checked</h2>
+        <ul class="check-list mb-0">
+          <li>PSW certificate or equivalent training</li>
+          <li>First Aid and CPR card (expiry date: ____________ )</li>
+          <li>Government photo ID</li>
+          <li>Vulnerable sector check (date: ____________ )</li>
+          <li>Two references contacted</li>
+          <li>Driver's licence and insurance, if driving</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <h2 class="h-sm">Decision</h2>
+      <p>Total score: ________ out of 80</p>
+      <p>Overall impression and strengths: <span class="write-line"></span><span class="write-line"></span></p>
+      <p>Concerns or training needs: <span class="write-line"></span></p>
+      <p class="mb-0">Decision: &nbsp; Hire &nbsp; / &nbsp; Second interview &nbsp; / &nbsp; Not at this time</p>
+    </div>
+  </div>
+</section>

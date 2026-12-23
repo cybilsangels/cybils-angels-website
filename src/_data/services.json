@@ -1,0 +1,185 @@
+[
+  {
+    "slug": "personal-care",
+    "icon": "hands",
+    "title": "Personal care and hygiene",
+    "summary": "Gentle, respectful help with the daily routines that keep someone clean, comfortable and confident.",
+    "includes": [
+      "Bathing, showering and bed baths",
+      "Dressing, grooming and oral care",
+      "Toileting and continence care",
+      "Help with all activities of daily living",
+      "Mobility and transfer assistance"
+    ],
+    "goodFor": "Seniors, adults living with a disability, and anyone who needs a hand with daily routines."
+  },
+  {
+    "slug": "senior-home-care",
+    "icon": "home",
+    "title": "Senior home care",
+    "summary": "Practical, caring support that helps seniors stay safe, independent and happy in their own homes.",
+    "includes": [
+      "Fall prevention and safety supervision",
+      "Wellness checks",
+      "Help around the home and with daily routines",
+      "Regular updates for the family"
+    ],
+    "goodFor": "Seniors who want to stay at home, and families who want peace of mind."
+  },
+  {
+    "slug": "companionship",
+    "icon": "chat",
+    "title": "Companionship",
+    "summary": "Friendly company and a familiar face, so your loved one feels connected, engaged and less alone.",
+    "includes": [
+      "Conversation, games, puzzles and hobbies",
+      "Walks and outings in the community",
+      "Help keeping in touch with family and friends",
+      "Support with faith and cultural practices that matter to them"
+    ],
+    "goodFor": "Seniors living alone, people who feel isolated, and families who live far away."
+  },
+  {
+    "slug": "dementia-care",
+    "icon": "mind",
+    "title": "Alzheimer's and dementia support",
+    "summary": "Patient, consistent care that keeps routines familiar and helps people living with dementia feel safe at home.",
+    "includes": [
+      "Care guided by Gentle Persuasive Approaches (GPA) training",
+      "Consistent caregivers who get to know the person",
+      "Calm help with daily routines",
+      "Activities that support memory and mood",
+      "Support and guidance for the family"
+    ],
+    "goodFor": "People living with dementia or memory loss, and the families who care for them."
+  },
+  {
+    "slug": "hospital-to-home",
+    "icon": "hospital",
+    "title": "Post-hospital and post-operative support",
+    "summary": "Extra help in the days and weeks after a hospital stay or surgery, so recovery at home is safer and smoother.",
+    "includes": [
+      "Being there for the first days home",
+      "Personal care and help moving around safely",
+      "Following the discharge plan and reminders from the care team",
+      "Meals, light housekeeping and errands",
+      "Rides and escorts to follow-up appointments"
+    ],
+    "goodFor": "Anyone coming home after surgery, illness or a fall, and the discharge teams who support them."
+  },
+  {
+    "slug": "autism-support",
+    "icon": "infinity",
+    "title": "Autism (ASD) support",
+    "summary": "Patient, respectful one-to-one support for individuals on the autism spectrum, built around each person's routines and needs.",
+    "includes": [
+      "Support with daily routines and personal care",
+      "Help building life skills and independence",
+      "Community outings and activities",
+      "Respite for parents and family caregivers"
+    ],
+    "goodFor": "Individuals with Autism Spectrum Disorder (ASD), and their families."
+  },
+  {
+    "slug": "disability-support",
+    "icon": "users",
+    "title": "Developmental and intellectual disability support",
+    "summary": "Person-centred support that promotes independence, dignity, safety and quality of life.",
+    "includes": [
+      "Help with daily living and personal care",
+      "Support at home and in the community",
+      "Life skills and social activities",
+      "Respite for families"
+    ],
+    "goodFor": "People living with developmental, intellectual or physical disabilities, and the families who support them."
+  },
+  {
+    "slug": "respite-care",
+    "icon": "heart",
+    "title": "Respite care for family caregivers",
+    "summary": "Short breaks for family caregivers, from a few hours to a few days, knowing your loved one is in good hands.",
+    "includes": [
+      "Planned or last-minute visits",
+      "Day, evening and overnight coverage",
+      "Continuity of the routines your family already follows",
+      "Short updates after each visit"
+    ],
+    "goodFor": "Spouses, parents, adult children and other family members caring for someone at home."
+  },
+  {
+    "slug": "meals-and-home-help",
+    "icon": "meal",
+    "title": "Meals, housekeeping and groceries",
+    "summary": "Nutritious meals and a tidy, safe home, done the way your loved one likes it.",
+    "includes": [
+      "Meal planning and preparation, including cultural and special diets",
+      "Feeding assistance when needed",
+      "Light housekeeping, laundry and changing bed linens",
+      "Grocery shopping"
+    ],
+    "goodFor": "Anyone who wants to stay independent at home with a little extra help."
+  },
+  {
+    "slug": "medication-reminders",
+    "icon": "clock",
+    "title": "Medication reminders",
+    "summary": "Timely reminders so medications are taken as prescribed, with any concerns passed on to the family.",
+    "includes": [
+      "Reminders at the right times",
+      "Checking that pre-filled blister packs are used as directed",
+      "Noting and reporting changes or concerns"
+    ],
+    "goodFor": "People who manage their own medications but benefit from reminders and a second set of eyes."
+  },
+  {
+    "slug": "appointments-and-errands",
+    "icon": "car",
+    "title": "Appointments and errands",
+    "summary": "Safe, reliable company to and from appointments, shopping and community activities.",
+    "includes": [
+      "Escorts to medical and dental appointments",
+      "Pharmacy trips, banking and shopping",
+      "Social outings",
+      "Notes from appointments shared with the family"
+    ],
+    "goodFor": "Anyone who no longer drives or feels safer with someone by their side."
+  },
+  {
+    "slug": "overnight-and-24-hour-care",
+    "icon": "moon",
+    "title": "Overnight and 24-hour care",
+    "summary": "Someone there through the night or around the clock, for safety and peace of mind.",
+    "includes": [
+      "Overnight stays",
+      "Help getting to the bathroom safely at night",
+      "Around-the-clock care with a small, consistent team"
+    ],
+    "goodFor": "People at risk of falls at night, recovering after a hospital stay, or needing more support as health changes."
+  },
+  {
+    "slug": "palliative-comfort-care",
+    "icon": "sparkle",
+    "title": "Palliative and end-of-life comfort",
+    "summary": "Gentle, non-medical comfort and companionship at the end of life, alongside the palliative care team.",
+    "includes": [
+      "Comfort, personal care and companionship",
+      "Respite for family members",
+      "Support for the family's wishes, culture and faith",
+      "Working alongside nurses and the palliative care team"
+    ],
+    "goodFor": "People receiving palliative care at home, and their families."
+  },
+  {
+    "slug": "facility-and-hospital-support",
+    "icon": "briefcase",
+    "title": "Support in hospital, retirement and long-term care homes",
+    "summary": "Private one-to-one support and companionship wherever your loved one lives or is staying.",
+    "includes": [
+      "Hospital bedside companionship",
+      "Private one-to-one support in retirement homes",
+      "Private one-to-one support in long-term care homes, where permitted",
+      "Extra help with meals, walks and outings"
+    ],
+    "goodFor": "Families who want extra attention and familiar company for a loved one in hospital or in a care home."
+  }
+]

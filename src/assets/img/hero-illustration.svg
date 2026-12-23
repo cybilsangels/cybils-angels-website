@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="t">
+  <title id="t">Illustration of a home with a heart inside, under a golden halo</title>
+  <defs>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6DCF3"/>
+      <stop offset="1" stop-color="#F8F5FC"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E2B5"/>
+      <stop offset="1" stop-color="#E2C27A"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6B45A3"/>
+      <stop offset="1" stop-color="#4B2A7B"/>
+    </linearGradient>
+  </defs>
+  <!-- arch window -->
+  <path d="M40 600V240C40 129.5 129.5 40 240 40s200 89.5 200 200v360z" fill="url(#arch)"/>
+  <path d="M64 600V244c0-97.2 78.8-176 176-176s176 78.8 176 176v356" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <!-- sun -->
+  <circle cx="352" cy="170" r="44" fill="url(#sun)" opacity=".9"/>
+  <!-- gentle hills -->
+  <path d="M40 470c60-34 120-40 200-22s140 10 200-20v172H40z" fill="#D9CCEB"/>
+  <path d="M40 520c70-28 150-26 220-8s120 8 180-14v102H40z" fill="#C7B3E2"/>
+  <!-- halo -->
+  <ellipse cx="240" cy="196" rx="58" ry="14" fill="none" stroke="#E2C27A" stroke-width="7"/>
+  <!-- house -->
+  <path d="M128 330 240 238l112 92" fill="none" stroke="#4B2A7B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 316v176h176V316" fill="#fff" stroke="#4B2A7B" stroke-width="10" stroke-linejoin="round"/>
+  <!-- heart in house -->
+  <path d="M240 452s-52-31-52-68a28 28 0 0 1 52-14.5A28 28 0 0 1 292 384c0 37-52 68-52 68z" fill="url(#heart)"/>
+  <!-- wings -->
+  <path d="M176 382c-26-6-46 4-54 22 18-5 32-2 43 6M172 410c-20 1-34 11-38 26 14-6 27-7 39-3" fill="none" stroke="#B9A3D9" stroke-width="7" stroke-linecap="round"/>
+  <path d="M304 382c26-6 46 4 54 22-18-5-32-2-43 6M308 410c20 1 34 11 38 26-14-6-27-7-39-3" fill="none" stroke="#B9A3D9" stroke-width="7" stroke-linecap="round"/>
+  <!-- leaves -->
+  <path d="M96 470c-4-34 10-58 34-70 4 30-8 56-34 70z" fill="#8F72BE"/>
+  <path d="M96 470c10-22 20-40 32-60" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+  <path d="M384 476c4-30-8-52-30-62-4 26 6 50 30 62z" fill="#8F72BE"/>
+  <!-- sparkles -->
+  <path d="M120 200c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z" fill="#E2C27A"/>
+  <path d="M396 300c1.5 8 5.5 12 13.5 13.5-8 1.5-12 5.5-13.5 13.5-1.5-8-5.5-12-13.5-13.5 8-1.5 12-5.5 13.5-13.5z" fill="#B9A3D9"/>
+</svg>

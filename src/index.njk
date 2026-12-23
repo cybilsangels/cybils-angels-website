@@ -1,0 +1,207 @@
+---
+layout: layouts/base.njk
+description: "Compassionate home care in Kitchener, Waterloo and Cambridge. Personal care, companionship, respite, dementia support and help after a hospital stay. Book a free consultation."
+---
+{%- from "partials/icons.njk" import icon, draft, photo with context -%}
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <p class="eyebrow">Home care in Waterloo Region and Guelph</p>
+      <h1>Caring support at home, <em>from people who treat your family like their own</em></h1>
+      <p class="lead">Cybil's Angels helps seniors, people living with autism or developmental disabilities, and anyone who needs extra support live safely and comfortably at home, with care from trained, carefully screened PSWs and caregivers.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/#book">Book a free consultation</a>
+        <a class="btn btn--secondary" href="{{ site.phone | telHref }}">{{ icon("phone", "icon icon--sm") }} Call {{ site.phone }}</a>
+      </div>
+      <ul class="hero__assurances">
+        <li>{{ icon("check") }} Free in-home consultation</li>
+        <li>{{ icon("check") }} Screened, trained caregivers</li>
+        <li>{{ icon("check") }} Care 24 hours a day, 7 days a week</li>
+      </ul>
+    </div>
+    <div class="hero__art">
+      {%- if site.photos.homeHero or site.draftMode %}
+      {{ photo(site.photos.homeHero, "A smiling caregiver in purple scrubs helping a senior man walk with his walker", "a PSW in scrubs with a smiling senior (portrait: taller than wide)", "photo--portrait photo--hero-home", "heart") }}
+      {%- else %}
+      <img class="hero__illustration" src="/assets/img/hero-illustration.svg" alt="" width="480" height="600">
+      {%- endif %}
+      <div class="hero__card">
+        {{ icon("calendar") }}
+        <p><strong>Talk to us this week</strong>We reply within {{ site.responseTime }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Our credentials">
+  <ul class="container trust-strip__list">
+    <li>{{ icon("shield") }} Insured: professional liability</li>
+    <li>{{ icon("star") }} OPSWA Private Practice member</li>
+    <li>{{ icon("mind") }} Gentle Persuasive Approaches (GPA) trained</li>
+    <li>{{ icon("check") }} Vulnerable sector screened caregivers</li>
+  </ul>
+  <div class="container">{{ draft("Cybil asked to show the insurance and OPSWA membership \"subject to the confirmed scope of coverage\". Confirm the exact insurance wording with OPSWA before launch.") }}</div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Our services</p>
+      <h2 id="services-title">Help with everyday life, so home stays the best place to be</h2>
+      <p class="lead">From a few hours a week to around-the-clock care, we build support around your loved one's routines, preferences and goals.</p>
+    </div>
+    <div class="grid grid--3">
+      {%- for s in services.slice(0, 6) %}
+      <a class="card card--link" href="/services/#{{ s.slug }}">
+        <span class="card__icon">{{ icon(s.icon) }}</span>
+        <h3>{{ s.title }}</h3>
+        <p class="muted">{{ s.summary }}</p>
+        <span class="text-link">Learn more {{ icon("arrow") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="mt-2"><a class="btn btn--secondary" href="/services/">See all {{ services.length }} services</a></p>
+  </div>
+</section>
+
+<section class="section section--rose" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Getting started is simple</h2>
+    </div>
+    <ol class="steps steps--row">
+      <li>
+        <h3>Free consultation</h3>
+        <p>Call us or book online. We listen to what is happening and what your loved one needs, at home, by video or by phone.</p>
+      </li>
+      <li>
+        <h3>A care plan made for you</h3>
+        <p>We agree on a written care plan and schedule that fits your loved one's routines, culture and wishes.</p>
+      </li>
+      <li>
+        <h3>Care begins, and we stay in touch</h3>
+        <p>We introduce your caregiver, check in regularly and adjust the plan as needs change.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-title">
+  <div class="container split">
+    {{ photo(site.photos.homeWhy, "A caregiver in purple scrubs laughing with a senior man on the sofa", "a caregiver and a senior laughing together", "photo--lav", "users") }}
+    <div>
+      <p class="eyebrow">Why families choose us</p>
+      <h2 id="why-title">Care you can trust, from a team that knows your family</h2>
+      <p class="lead">Choosing home care is a big decision. We make it easier by being clear, caring and reliable from the first call.</p>
+      <ul class="check-list">
+        <li><strong>The same familiar faces.</strong> We aim to match your loved one with a small, consistent team.</li>
+        <li><strong>Carefully screened caregivers.</strong> Interviews, reference checks and vulnerable sector checks for everyone.</li>
+        <li><strong>Care that respects culture and faith.</strong> We honour the language, food and traditions that matter.</li>
+        <li><strong>Clear communication.</strong> Families always know who is coming and how things are going.</li>
+      </ul>
+      <a class="text-link" href="/why-choose-us/">Why choose Cybil's Angels {{ icon("arrow") }}</a>
+    </div>
+  </div>
+  <div class="container grid grid--4 mt-3">
+    <div class="card card--tint">
+      <span class="card__icon">{{ icon("shield") }}</span>
+      <h3>Screened and trained</h3>
+      <p class="muted">Every caregiver is interviewed, reference-checked and police-checked before meeting a client.</p>
+    </div>
+    <div class="card card--tint">
+      <span class="card__icon">{{ icon("users") }}</span>
+      <h3>Consistent caregivers</h3>
+      <p class="muted">Familiar faces build trust, especially for people living with dementia.</p>
+    </div>
+    <div class="card card--tint">
+      <span class="card__icon">{{ icon("clipboard") }}</span>
+      <h3>Personal care plans</h3>
+      <p class="muted">Written plans built with you and reviewed as needs change.</p>
+    </div>
+    <div class="card card--tint">
+      <span class="card__icon">{{ icon("clock") }}</span>
+      <h3>Flexible scheduling</h3>
+      <p class="muted">Days, evenings, overnights, weekends and holidays.</p>
+    </div>
+  </div>
+</section>
+
+{%- set t = testimonials | first %}
+{%- if t %}
+<section class="section section--gold" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">Kind words</p>
+      <h2 id="reviews-title">What families say</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for t in testimonials.slice(0, 3) %}
+      <figure class="quote-card">
+        {%- if t.sample and site.draftMode %}<span class="tag-sample">Sample</span>{% endif %}
+        <div class="stars" aria-hidden="true">{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}</div>
+        <blockquote><p>{{ t.quote }}</p></blockquote>
+        <figcaption>{{ t.name }}<span>{{ t.relation }}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    <p class="center mt-2"><a class="text-link" href="/testimonials/">Read more testimonials {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="pros-title">
+  <div class="container grid grid--2">
+    <div class="card card--photo">
+      {{ photo(site.photos.homeReferrals, "A caregiver in purple scrubs holding hands with a smiling senior woman", "a PSW helping a senior walk safely", "photo--card", "hospital") }}
+      <span class="card__icon">{{ icon("hospital") }}</span>
+      <p class="eyebrow">For health care professionals</p>
+      <h2 id="pros-title" class="h-sm">Refer a client to Cybil's Angels</h2>
+      <p class="muted">Discharge planners, care coordinators, physicians and social workers: send us a referral in two minutes. We respond within {{ site.referralResponseTime }}.</p>
+      <a class="btn btn--primary" href="/referrals/#refer">Make a referral</a>
+    </div>
+    <div class="card card--photo">
+      {{ photo(site.photos.homeCareers, "A smiling personal support worker in purple scrubs", "a smiling PSW in scrubs", "photo--card", "briefcase") }}
+      <span class="card__icon">{{ icon("briefcase") }}</span>
+      <p class="eyebrow">Careers</p>
+      <h2 class="h-sm">Join our team of caring PSWs</h2>
+      <p class="muted">We are hiring Personal Support Workers and companion caregivers across Waterloo Region and Guelph. Flexible schedules, clients close to home and a team that has your back.</p>
+      <a class="btn btn--primary" href="/careers/">See open positions</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--plum" aria-labelledby="areas-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Where we work</p>
+      <h2 id="areas-title">Proudly serving Waterloo Region, Guelph and Fergus</h2>
+      <p class="lead">Our caregivers live and work in the communities they serve, so help is never far away.</p>
+    </div>
+    <div>
+      <ul class="area-list">
+        {%- for area in site.serviceAreas %}
+        <li>{{ icon("pin") }} {{ area }}</li>
+        {%- endfor %}
+      </ul>
+      <p>And surrounding communities. Not sure if we serve your area? <a href="{{ site.phone | telHref }}">Call us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      {%- for f in faqs %}
+      <details>
+        <summary>{{ f.question }}</summary>
+        <div><p>{{ f.answer }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

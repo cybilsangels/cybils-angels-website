@@ -1,0 +1,137 @@
+---
+layout: layouts/base.njk
+title: Contact us and book a free consultation
+description: "Contact Cybil's Angels Home Care Services in Kitchener-Waterloo. Call us or book a free, no-obligation home care consultation online."
+permalink: /contact/
+hideCta: true
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{{ pageHero("Contact us", "Let's talk about the care your family needs", "Call us, send an email, or book a free consultation below. We reply within " + site.responseTime + ".", site.photos.contact, "A caregiver and a senior man laughing and holding hands", "a caregiver in scrubs and a senior laughing together", "phone") }}
+
+<section class="section" id="book" aria-labelledby="book-title">
+  <div class="container split split--wide-left split--top">
+    <form class="form-card" name="consultation" method="POST" action="/thank-you/consultation/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="book-title">
+      <input type="hidden" name="form-name" value="consultation">
+      <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 id="book-title">Book a free consultation</h2>
+      <p class="form-note">No cost and no obligation. Fields marked <span class="req" aria-hidden="true">*</span> are required. Please don't include health card numbers or detailed medical information; we'll talk about care needs together.</p>
+      {%- if site.consultationBookingUrl %}
+      <p><a class="btn btn--secondary" href="{{ site.consultationBookingUrl }}" rel="noopener">{{ icon("calendar", "icon icon--sm") }} Or pick a call time in our calendar</a></p>
+      {%- endif %}
+      <div class="form-grid mt-1">
+        <div class="field">
+          <label for="c-name">Your name<span class="req" aria-hidden="true">*</span></label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="c-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field full">
+          <label for="c-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="c-who">Who needs care?<span class="req" aria-hidden="true">*</span></label>
+          <select id="c-who" name="who-needs-care" required>
+            <option value="">Choose one</option>
+            <option>Me</option>
+            <option>My parent</option>
+            <option>My spouse or partner</option>
+            <option>Another family member</option>
+            <option>A friend or neighbour</option>
+            <option>A client or patient (I'm a professional)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-city">City or town<span class="req" aria-hidden="true">*</span></label>
+          <select id="c-city" name="city" required>
+            <option value="">Choose one</option>
+            {%- for area in site.serviceAreas %}
+            <option>{{ area }}</option>
+            {%- endfor %}
+            <option>Other</option>
+          </select>
+        </div>
+        <fieldset class="field full">
+          <legend>What kind of help are you looking for? <span class="hint">Choose all that apply.</span></legend>
+          <div class="choice-group">
+            {%- for s in services %}
+            <label class="choice"><input type="checkbox" name="care-type" value="{{ s.title }}"><span>{{ s.title }}</span></label>
+            {%- endfor %}
+            <label class="choice"><input type="checkbox" name="care-type" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="c-start">When would you like care to start?</label>
+          <select id="c-start" name="start-time">
+            <option value="">Choose one</option>
+            <option>As soon as possible</option>
+            <option>Within a week</option>
+            <option>Within a month</option>
+            <option>Just exploring options</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-call">Best time to call you</label>
+          <select id="c-call" name="best-time-to-call">
+            <option value="">Any time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="c-msg">Tell us a little about the situation</label>
+          <textarea id="c-msg" name="message" placeholder="For example, Mom is coming home from hospital next week and needs help with bathing and meals."></textarea>
+        </div>
+        <div class="field full">
+          <label for="c-heard">How did you hear about us?</label>
+          <select id="c-heard" name="how-did-you-hear">
+            <option value="">Choose one</option>
+            <option>Google search</option>
+            <option>Hospital or health care professional</option>
+            <option>Friend or family</option>
+            <option>Social media</option>
+            <option>Place of worship or community group</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that Cybil's Angels may contact me about home care, as described in the <a href="/privacy/">Privacy Policy</a>.<span class="req" aria-hidden="true">*</span></span></label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--block" type="submit">Book my free consultation</button>
+      </div>
+    </form>
+
+    <aside aria-labelledby="details-title">
+      <h2 id="details-title" class="h-sm">Contact details</h2>
+      <ul class="contact-list">
+        <li>{{ icon("phone") }}<div><strong>Phone</strong><a href="{{ site.phone | telHref }}">{{ site.phone }}</a></div></li>
+        <li>{{ icon("mail") }}<div><strong>Email</strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></li>
+        <li>{{ icon("clock") }}<div><strong>Office hours</strong>{{ site.officeHours }}<br><span class="muted small">{{ site.careHours }}</span></div></li>
+        {%- if site.showAddress and site.address.street %}
+        <li>{{ icon("pin") }}<div><strong>Office</strong>{{ site.address.street }}, {{ site.address.city }}, {{ site.address.province }} {{ site.address.postalCode }}</div></li>
+        {%- endif %}
+        <li>{{ icon("briefcase") }}<div><strong>Careers</strong><a href="mailto:{{ site.careersEmail }}">{{ site.careersEmail }}</a></div></li>
+      </ul>
+      {{ draft("Office hours: Cybil's answer was unclear, so this shows Monday to Friday 9 to 5 and weekends by appointment. Please confirm.") }}
+      <h3>Areas we serve</h3>
+      <ul class="area-list">
+        {%- for area in site.serviceAreas %}
+        <li>{{ icon("pin") }} {{ area }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="small muted">And surrounding communities.</p>
+      {%- if site.googleBusinessUrl %}
+      <p class="mt-1"><a class="text-link" href="{{ site.googleBusinessUrl }}" rel="noopener">Find us on Google {{ icon("arrow") }}</a></p>
+      {%- endif %}
+      <div class="notice mt-2">
+        {{ icon("phone") }}
+        <p><strong>In a medical emergency, call 911.</strong> This form is not monitored around the clock.</p>
+      </div>
+    </aside>
+  </div>
+</section>

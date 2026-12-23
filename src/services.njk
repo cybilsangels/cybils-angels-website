@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+title: Home care services
+description: "Personal care, companionship, respite, dementia support, hospital-to-home help, meals, medication reminders and overnight care in Kitchener, Waterloo and Cambridge."
+permalink: /services/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{% call pageHero("Our services", "Home care services built around your family", "Every person is different. We combine the services below into one care plan that fits your loved one's needs, routines and budget, from a few hours a week to around-the-clock care. Visits start at two hours.", site.photos.services, "A caregiver in purple scrubs sharing a laugh with a senior woman", "a caregiver and a senior cooking or sharing a meal at home", "meal") %}
+      <div class="btn-row">
+        <a class="btn btn--light" href="/contact/#book">Book a free consultation</a>
+        <a class="btn btn--outline-light" href="{{ site.phone | telHref }}">{{ icon("phone", "icon icon--sm") }} {{ site.phone }}</a>
+      </div>
+{% endcall %}
+
+<section class="section section--tint" aria-label="Jump to a service">
+  <div class="container">
+    <ul class="toc">
+      {%- for s in services %}
+      <li><a href="#{{ s.slug }}">{{ s.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {%- for s in services %}
+    <article class="service" id="{{ s.slug }}" aria-labelledby="{{ s.slug }}-title">
+      <span class="card__icon">{{ icon(s.icon) }}</span>
+      <div>
+        <h2 id="{{ s.slug }}-title">{{ s.title }}</h2>
+        <p class="lead">{{ s.summary }}</p>
+        <div class="service__cols">
+          <div>
+            <h3 class="visually-hidden">What's included</h3>
+            <ul class="check-list">
+              {%- for item in s.includes %}
+              <li>{{ item }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          <div class="service__good"><strong>A good fit for</strong>{{ s.goodFor }}</div>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+
+    <div class="notice mt-2">
+      {{ icon("shield") }}
+      <p>We provide professional, compassionate, non-medical home care through Personal Support Workers and caregivers. We do not provide nursing or medical treatment, but we work alongside your family doctor, nurses and the rest of your health care team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rose" aria-labelledby="unsure-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Not sure what you need?</p>
+      <h2 id="unsure-title">We will help you work it out</h2>
+      <p class="lead">Many families are not sure where to start. In a free consultation, we listen, ask the right questions and suggest a plan. There is no cost and no obligation.</p>
+    </div>
+    <div class="card">
+      <h3>In your free consultation, we will:</h3>
+      <ul class="check-list">
+        <li>Learn about your loved one's health, routines and what matters to them</li>
+        <li>Look at safety at home, such as stairs, bathrooms and getting around</li>
+        <li>Suggest the right services and how many hours could help</li>
+        <li>Give you a personalized quote, with no surprises</li>
+      </ul>
+      <a class="btn btn--primary" href="/contact/#book">Book your free consultation</a>
+    </div>
+  </div>
+</section>

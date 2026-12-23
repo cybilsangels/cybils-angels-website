@@ -1,0 +1,194 @@
+---
+layout: layouts/base.njk
+title: Careers for PSWs and caregivers
+description: "Join Cybil's Angels as a Personal Support Worker (PSW) or companion caregiver in Kitchener, Waterloo or Cambridge. Flexible schedules and clients close to home. Apply online."
+permalink: /careers/
+---
+{%- from "partials/icons.njk" import icon, draft, photo, pageHero with context -%}
+{% call pageHero("Careers", "Do meaningful work with a team that cares about you too", "We are hiring Personal Support Workers (PSWs) and companion caregivers across Waterloo Region, Guelph and surrounding communities. If you are kind, reliable and proud of the care you give, we would love to meet you.", site.photos.careers, "A group of smiling caregivers in purple scrubs", "a smiling PSW in scrubs, ideally with a senior client", "briefcase") %}
+      <div class="btn-row">
+        <a class="btn btn--light" href="#apply">Apply now</a>
+        <a class="btn btn--outline-light" href="/careers/interview/">{{ icon("calendar", "icon icon--sm") }} Book your interview</a>
+      </div>
+{% endcall %}
+
+<section class="section" aria-labelledby="benefits-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Why work with us</p>
+      <h2 id="benefits-title">Care for clients, and feel cared for</h2>
+    </div>
+    <div class="grid grid--4">
+      <div class="card"><span class="card__icon">{{ icon("clock") }}</span><h3>Flexible schedules</h3><p class="muted">Part-time and full-time shifts that work around your life.</p></div>
+      <div class="card"><span class="card__icon">{{ icon("pin") }}</span><h3>Clients close to home</h3><p class="muted">We plan routes and clients near where you live to cut travel time.</p></div>
+      <div class="card"><span class="card__icon">{{ icon("users") }}</span><h3>Consistent clients</h3><p class="muted">Build real relationships with the same clients week after week.</p></div>
+      <div class="card"><span class="card__icon">{{ icon("phone") }}</span><h3>Support when you need it</h3><p class="muted">Orientation for each client, management support during set contact hours, and clear emergency procedures.</p></div>
+    </div>
+    {{ draft("Add pay range, mileage, benefits or bonuses if Cybil wants to show them. Job ads with pay ranges get more applicants.") }}
+  </div>
+</section>
+
+<section class="section section--gold" aria-labelledby="jobs-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Open positions</p>
+      <h2 id="jobs-title">Current openings</h2>
+    </div>
+    {%- set openJobs = jobs | openOnly %}
+    {%- for job in openJobs %}
+    <article class="job" aria-labelledby="job-{{ loop.index }}">
+      <h3 id="job-{{ loop.index }}">{{ job.title }}</h3>
+      <p class="job__meta">
+        <span>{{ icon("briefcase") }} {{ job.type }}</span>
+        <span>{{ icon("pin") }} {{ job.location }}</span>
+      </p>
+      <p>{{ job.summary }}</p>
+      <div class="job__cols">
+        <div>
+          <h4>What you will do</h4>
+          <ul class="check-list">{% for d in job.duties %}<li>{{ d }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h4>What you need</h4>
+          <ul class="check-list">{% for r in job.requirements %}<li>{{ r }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <a class="btn btn--primary" href="#apply">Apply for this position</a>
+    </article>
+    {%- else %}
+    <p>We do not have any openings right now, but we are always happy to hear from caring PSWs. Send us your application below.</p>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">How we hire</p>
+      <h2 id="process-title">Our hiring process</h2>
+      <p class="lead">Clear, respectful and straightforward.</p>
+    </div>
+    <ol class="steps steps--row steps--5">
+      <li><h3>Apply online</h3><p>Fill in the short form below and upload your resume.</p></li>
+      <li><h3>Phone call</h3><p>A quick call to talk about the role and your availability.</p></li>
+      <li><h3>Interview</h3><p>Book a time that suits you, in person, by video or by phone.</p></li>
+      <li><h3>Checks</h3><p>We verify your certificate and references and request a vulnerable sector check.</p></li>
+      <li><h3>Orientation</h3><p>Meet the team, learn our policies and get matched with clients.</p></li>
+    </ol>
+    <p class="mt-2"><a class="text-link" href="/careers/interview/">Invited to interview? Book your time here {{ icon("arrow") }}</a></p>
+  </div>
+</section>
+
+<section class="section section--tint" id="apply" aria-labelledby="apply-title">
+  <div class="container container--narrow">
+    <form class="form-card" name="psw-application" method="POST" action="/thank-you/application/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="apply-title">
+      <input type="hidden" name="form-name" value="psw-application">
+      <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 id="apply-title">Apply to join our team</h2>
+      <p class="form-note">It takes about 5 minutes. Fields marked <span class="req" aria-hidden="true">*</span> are required. Please do not include your SIN, date of birth or banking details.</p>
+      <div class="form-grid mt-1">
+        <div class="field">
+          <label for="app-first">First name<span class="req" aria-hidden="true">*</span></label>
+          <input id="app-first" name="first-name" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="app-last">Last name<span class="req" aria-hidden="true">*</span></label>
+          <input id="app-last" name="last-name" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="field">
+          <label for="app-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <input id="app-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="app-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+          <input id="app-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="app-city">City or town you live in<span class="req" aria-hidden="true">*</span></label>
+          <input id="app-city" name="city" type="text" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="app-position">Position<span class="req" aria-hidden="true">*</span></label>
+          <select id="app-position" name="position" required>
+            <option value="">Choose one</option>
+            {%- for job in openJobs %}
+            <option>{{ job.title }}</option>
+            {%- endfor %}
+            <option>Other or not sure</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>Do you have an Ontario PSW certificate?<span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="psw-certificate" value="Yes" required><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="psw-certificate" value="In progress"><span>In progress</span></label>
+            <label class="choice"><input type="radio" name="psw-certificate" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="app-years">Years of caregiving experience<span class="req" aria-hidden="true">*</span></label>
+          <select id="app-years" name="years-experience" required>
+            <option value="">Choose one</option>
+            <option>Less than 1 year</option>
+            <option>1 to 2 years</option>
+            <option>3 to 5 years</option>
+            <option>More than 5 years</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>First Aid and CPR<span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="first-aid-cpr" value="Current" required><span>Current</span></label>
+            <label class="choice"><input type="radio" name="first-aid-cpr" value="Expired or none"><span>Expired or none</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Driver's licence and vehicle<span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="drivers-licence-vehicle" value="Licence and vehicle" required><span>Licence and vehicle</span></label>
+            <label class="choice"><input type="radio" name="drivers-licence-vehicle" value="Licence only"><span>Licence only</span></label>
+            <label class="choice"><input type="radio" name="drivers-licence-vehicle" value="Neither"><span>Neither</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field full">
+          <legend>When are you available? <span class="hint">Choose all that apply.</span></legend>
+          <div class="choice-group">
+            {%- for slot in ["Weekday mornings", "Weekday afternoons", "Weekday evenings", "Overnights", "Weekends", "Holidays"] %}
+            <label class="choice"><input type="checkbox" name="availability" value="{{ slot }}"><span>{{ slot }}</span></label>
+            {%- endfor %}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="app-hours">Hours you would like per week</label>
+          <select id="app-hours" name="hours-per-week">
+            <option value="">Choose one</option>
+            <option>Under 15</option>
+            <option>15 to 25</option>
+            <option>25 to 35</option>
+            <option>35 or more</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="app-languages">Languages you speak</label>
+          <input id="app-languages" name="languages" type="text" placeholder="For example, English, French, Yoruba">
+        </div>
+        <div class="field full">
+          <label for="app-resume">Resume<span class="req" aria-hidden="true">*</span></label>
+          <span class="hint" id="app-resume-hint">PDF or Word file, up to 8 MB.</span>
+          <input id="app-resume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-max-size aria-describedby="app-resume-hint" required>
+        </div>
+        <div class="field full">
+          <label for="app-about">Why would you like to work with Cybil's Angels?</label>
+          <textarea id="app-about" name="why-cybils-angels"></textarea>
+        </div>
+        <div class="field full">
+          <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I confirm this information is true, and I agree that Cybil's Angels may contact me and my references about this application.<span class="req" aria-hidden="true">*</span></span></label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--block" type="submit">Submit my application</button>
+        <p class="form-note">Questions? Email <a href="mailto:{{ site.careersEmail }}">{{ site.careersEmail }}</a>. See how we handle your information in our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
