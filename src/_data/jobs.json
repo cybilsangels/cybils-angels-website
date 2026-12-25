@@ -1,6 +1,7 @@
 [
   {
     "title": "Personal Support Worker (PSW)",
+    "open": false,
     "type": "Part-time and full-time",
     "location": "Kitchener, Waterloo, Cambridge, Guelph and surrounding communities",
     "summary": "Provide personal care and companionship to clients in their own homes, with a consistent schedule of clients close to where you live.",
@@ -17,11 +18,11 @@
       "A clear vulnerable sector check, or willingness to get one",
       "Two professional references",
       "A valid driver's licence and a reliable vehicle are an asset"
-    ],
-    "open": true
+    ]
   },
   {
     "title": "Companion Caregiver",
+    "open": true,
     "type": "Part-time",
     "location": "Waterloo Region, Guelph and surrounding communities",
     "summary": "Offer friendly company, light home help and escorts to appointments for seniors who want to stay independent at home.",
@@ -35,7 +36,6 @@
       "Current First Aid and CPR, or willingness to get it",
       "A clear vulnerable sector check, or willingness to get one",
       "A valid driver's licence and a reliable vehicle"
-    ],
-    "open": true
+    ]
   }
 ]
