@@ -9,10 +9,8 @@
   "careersEmail": "cybilsangelshomecare@gmail.com",
   "showAddress": false,
   "address": {
-    "street": "",
     "city": "Kitchener",
-    "province": "ON",
-    "postalCode": ""
+    "province": "ON"
   },
   "officeHours": "Monday to Friday, 9:00 a.m. to 5:00 p.m. Saturday and Sunday by appointment.",
   "careHours": "Care is available 24 hours a day, 7 days a week, including evenings, overnights, weekends and statutory holidays, subject to caregiver availability.",
@@ -48,14 +46,7 @@
     "testimonials": "/uploads/photos/testimonials.jpg",
     "contact": "/uploads/photos/contact.jpg"
   },
-  "consultationBookingUrl": "",
-  "interviewBookingUrl": "",
-  "googleBusinessUrl": "",
-  "googleReviewUrl": "",
-  "facebookUrl": "",
-  "instagramUrl": "",
-  "linkedinUrl": "",
+  "googleBusinessUrl": "https://maps.app.goo.gl/xsP4n8Z5j28CckAc9",
   "draftMode": false,
-  "creditName": "Brume Ikogho",
-  "creditUrl": ""
+  "creditName": "Brume Ikogho"
 }
