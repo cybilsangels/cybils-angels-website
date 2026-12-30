@@ -1,0 +1,37 @@
+{%- from "partials/icons.njk" import icon -%}
+<section class="topbar" aria-label="Quick contact">
+  <div class="container topbar__inner">
+    <p class="topbar__areas">{{ icon("pin", "icon icon--sm") }} Serving Kitchener, Waterloo, Cambridge, Guelph and surrounding communities</p>
+    <p class="topbar__contact">
+      <a href="{{ site.phone | telHref }}">{{ icon("phone", "icon icon--sm") }} {{ site.phone }}</a>
+      <a href="mailto:{{ site.email }}">{{ icon("mail", "icon icon--sm") }} {{ site.email }}</a>
+    </p>
+  </div>
+</section>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="{{ site.name }}, home">
+      {% include "partials/logo-mark.njk" %}
+      <span class="brand__text">
+        <span class="brand__name">Cybil's Angels</span>
+        <span class="brand__sub">Home Care Services</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__open">{{ icon("menu") }}</span>
+      <span class="nav-toggle__close">{{ icon("close") }}</span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        {%- for item in nav %}
+        {%- if not (item.url == "/testimonials/" and not testimonials.length) and not (item.url == "/careers/" and not site.hiring) %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url or (item.url != '/' and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      <a class="btn btn--primary site-nav__cta" href="/contact/#book">Free consultation</a>
+      <a class="site-nav__phone" href="{{ site.phone | telHref }}">{{ icon("phone", "icon icon--sm") }} Call {{ site.phone }}</a>
+    </nav>
+  </div>
+</header>
