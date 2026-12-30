@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+noindex: true
+eleventyExcludeFromCollections: true
+pagination:
+  data: thankYouPages
+  size: 1
+  alias: ty
+permalink: "/thank-you/{{ ty.slug }}/"
+eleventyComputed:
+  title: "{{ ty.title }}"
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--tint">
+  <div class="container thanks">
+    <div class="thanks__icon">{{ icon("check") }}</div>
+    <h1 class="h-sm">{{ ty.title }}</h1>
+    <p class="lead">{{ ty.text | replace("RESPONSE", site.responseTime) | replace("REFERRAL", site.referralResponseTime) }}</p>
+    <p>{{ ty.next }} <a href="{{ site.phone | telHref }}">{{ site.phone }}</a></p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="{{ ty.primary.url }}">{{ ty.primary.label }}</a>
+      <a class="btn btn--secondary" href="{{ ty.secondary.url }}">{{ ty.secondary.label }}</a>
+    </div>
+  </div>
+</section>
